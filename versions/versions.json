@@ -10,5 +10,11 @@
     "count": 60,
     "sha256": "0fea5bc601bcd2fe2711face4bd32a1ee75f0de4fd348ed4277b6545e281586f",
     "archived_utc": "2026-12-26T10:52:25+00:00"
+  },
+  {
+    "id": "v003",
+    "count": 60,
+    "sha256": "aa2519cdeddf50495d33ee220a9b6addcefc2bcbaf7faa445f3875baa0f3ef14",
+    "archived_utc": "2026-12-26T11:02:18+00:00"
   }
 ]
