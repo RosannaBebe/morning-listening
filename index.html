@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>晨听清单</title><style>
+*{box-sizing:border-box}html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+body{margin:0;background:#f4f7fa;color:#182f44;font:15px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;overflow-wrap:anywhere}
+main{max-width:1210px;margin:auto;padding:34px clamp(14px,3vw,42px) 62px}header{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:19px;border-bottom:1px solid #d4dfe6}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4vw,42px);letter-spacing:.03em;line-height:1.3}h2{font-size:18px;line-height:1.5}h3{font-size:16px}p+p{margin-top:6px}a{color:#1b579e;text-decoration-thickness:1px;text-underline-offset:3px}
+label,small,.sub,.en,.time{font-size:13px;color:#51677a}small,.en,.time{display:block}strong,.accent{color:#006f69}.eyebrow{color:#086c67;letter-spacing:.07em;font-weight:650;font-size:13px;margin-bottom:5px}
+.meter{display:flex;gap:clamp(20px,3vw,50px);font-variant-numeric:tabular-nums}.meter div{display:grid}.meter b{font-size:24px;line-height:1.4}.meter .accent b{font-weight:800}
+summary{cursor:pointer;color:#1c5268;font-weight:650}details[open]>summary{margin-bottom:10px}.note{font-size:14px;margin:14px 0 22px;line-height:1.8}.note p,.guide{color:#40576d}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:13px 0}.tools label{margin-left:auto}button,select,.seek{font:inherit;border:1px solid #c9d8e0;background:white;padding:6px 13px;border-radius:9px;cursor:pointer;color:#244761;font-size:14px;max-width:100%}
+button[aria-pressed=true]{background:#183b54;border-color:#183b54;color:white}button:hover,.seek:hover{border-color:#07857a}button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #e7a538;outline-offset:3px}
+.list,.box{background:white;border:1px solid #d7e1e8;border-radius:16px}.row{display:grid;grid-template-columns:2.3rem 1.25fr .62fr 1.45fr;gap:18px;align-items:start;padding:22px 19px}.row>*{min-width:0}.row[hidden]{display:none}.row+.row{border-top:1px solid #dce5ea}.col{font-weight:650;font-size:13px;padding-top:11px;padding-bottom:11px;background:#eaf2f5;border-radius:15px 15px 0 0;color:#345268}
+.num{font-size:16px;font-weight:700;color:#40637c;font-variant-numeric:tabular-nums}.tag{display:inline-block;color:#075f5b;background:#e3f4f0;padding:2px 9px;border-radius:7px;font-weight:600;font-size:12px;margin-bottom:6px}.space{color:#2d5185;background:#e7effb}.opt{color:#84541e;background:#fcf0da;margin-left:6px}
+.en{margin:5px 0 11px}.player{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.play,.seek{background:#09766f;color:white;text-decoration:none;border:0;display:inline-block;padding:7px 12px;font-weight:600}.play:hover,.seek:hover{background:#045953}.play.on{background:#183b54}.time{font-variant-numeric:tabular-nums}.fit{font-size:21px;font-weight:750;color:#075f5b;line-height:1.3;margin-bottom:6px}.rate{font-weight:650}.task>p{font-size:16px;font-weight:550}.task details{font-size:14px;margin-top:10px}.task details[open]{padding:12px;background:#f6f9fb;border-radius:10px}.example{color:#00655b}.task small{margin-top:7px}.box{padding:16px 20px;margin-top:12px;font-size:14px}.box summary{font-size:16px}.box p{margin:7px 0}.box h3{margin:13px 0 5px}.guide{font-size:14px;margin:10px 0 0}.papers{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.papers article{border-top:1px solid #d6e3ea}table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{border-bottom:1px solid #dce5ea;padding:11px 9px;text-align:left;vertical-align:top}th{background:#edf4f6}th:first-child{width:12%}td:first-child{font-weight:650}#msg{color:#8e4b0d;font-size:13px}#msg:not(:empty){padding:9px}
+@media(max-width:900px){.col{display:none}.row{grid-template-columns:30px minmax(0,1fr) minmax(106px,28%);gap:12px}.task{grid-column:2/-1}.papers{grid-template-columns:1fr}thead{display:none}table,tbody,tr,td{display:block;width:100%}td{border:0;padding:5px 0}td+td:before{content:attr(data-h);display:block;color:#41647e;font-weight:650}td:first-child{background:#edf4f6;padding:6px}tr+tr{margin-top:13px}}
+@media(max-width:560px){main{padding-top:22px}.row{grid-template-columns:24px minmax(0,1fr);gap:10px;padding:17px 13px}.info,.task{grid-column:2/-1}.info{display:flex;align-items:center;gap:3px 12px;flex-wrap:wrap;font-size:14px}.fit{margin:0;font-size:18px}.tools label{width:100%}.meter{width:100%;justify-content:space-between;gap:6px}.meter b{font-size:21px}.meter small{font-size:12px}.box{padding:15px}.task>p{font-size:15px}.note{margin-bottom:10px}}
+@media print{body{background:white}main{padding:0}.tools,.play,#msg{display:none}.row,article{break-inside:avoid}a{color:inherit}}
+</style><meta content="初一英语晨听清单，9 个英文片段，含听前问题、参考答案与试卷考点。" name="description"/><meta content="晨听清单 · 初一英语" property="og:title"/><meta content="从空间站生活到日常饮食，选一段英文原音，听完再看答案。" property="og:description"/><meta content="website" property="og:type"/><meta content="no-referrer" name="referrer"/><style>
+#progression{margin:32px 0 22px}
+#progression h2{font-size:clamp(21px,2.2vw,26px);margin-bottom:8px}
+#progression .sub{margin:0 0 15px;line-height:1.75;font-size:14px}
+#progression .table-wrap{border:1px solid #d7e1e8;border-radius:16px;background:white}
+#progression table{font-size:14px;border-collapse:separate;border-spacing:0}
+#progression small{margin-top:5px;font-size:12px}
+#progression th:first-child{border-radius:16px 0 0 0;width:13%}
+#progression th:last-child{border-radius:0 16px 0 0}
+#progression th:nth-child(2){width:25%}
+#progression th:nth-child(3){width:22%}
+#progression th:nth-child(4){width:20%}
+#progression tr:last-child td{border-bottom:none}
+#progression td:first-child strong{color:#193b55}
+@media(max-width:900px){
+ #progression tr{padding:0 14px 10px}
+ #progression td:first-child{margin:0 -14px;width:auto;padding:10px 14px}
+ #progression tr:first-child td:first-child{border-radius:16px 16px 0 0}
+ #progression td[colspan]::before{display:none}
+ #progression td:first-child br{display:none}
+ #progression td:first-child strong{display:flex;gap:6px}
+ #progression td[data-h]::before{color:#086a63;margin-top:3px}
+ #progression small{margin-top:1px}
+ .player .status:empty{display:none}
+}
+</style></head><body><main>
+<header><div><div class="eyebrow">初一英语　/　9 个片段</div><h1>晨听清单</h1></div><div class="meter">
+<div><small>参照语速</small><b>115.0</b></div><div><small>目标 +10%</small><b>126.5</b></div><div class="accent"><small>筛选范围 · 词/分</small><b>124–129</b></div></div></header>
+<p class="guide">先读问题，原速听一遍。记两个细节，再听一遍，最后点开答案，用自己的话说两句英语。</p>
+<details class="note"><summary>语速和适配度怎么算？</summary>
+<p>参照录音按原音转写计 401 词，时长 209.20 秒。词数除以秒数再乘 60，保留说话中的停顿。数字串和英文缩写词各计一个词，计词与断句可能有小幅误差。</p>
+<p>先去掉整篇慢于参照的材料，再按实际片段筛选。表中语速是该段平均值，访谈里不同人的快慢会有变化。字幕时间轴与播放器可能相差几秒。点击英文标题可看原文，音视频需联网。</p>
+<p>校内任务、教材话题、兴趣、用词易懂和片段完整性各占 20 分。直接符合记 20，部分符合记 10，关联弱或有明显困难记 0。适配度用来排先后。孩子实际听懂多少，要看首听和复述的表现。</p></details>
+<div class="tools"><button aria-pressed="true" data-topic="" type="button">全部 · 9</button><button aria-pressed="false" data-topic="天文" type="button">天文 · 3</button><button aria-pressed="false" data-topic="节日与饮食文化" type="button">节日与饮食文化 · 1</button><button aria-pressed="false" data-topic="饮食与自然" type="button">饮食与自然 · 1</button><button aria-pressed="false" data-topic="爱好与学习" type="button">爱好与学习 · 1</button><button aria-pressed="false" data-topic="地球与自然" type="button">地球与自然 · 1</button><button aria-pressed="false" data-topic="环境与科技" type="button">环境与科技 · 1</button><button aria-pressed="false" data-topic="社会与职业" type="button">社会与职业 · 1</button><label>排序　<select id="order"><option value="fit">适配度从高到低</option><option value="alternate">天文与其他主题交替</option><option value="wpm">语速从慢到快</option></select></label></div>
+<div id="msg" role="status"></div><section class="list" data-priority="天文"><div class="row col"><div>序号</div><div>主题与英文原音</div><div>初一适配度 / 语速</div><div>先听这两个问题</div></div><div class="row item" data-kind="天文" data-wpm="126.8484">
+<div class="num">01</div><div><span class="tag space">天文</span><h2>在空间站生活，最难的是什么？</h2><div class="en" lang="en"><a href="https://learningenglish.voanews.com/a/kelly-and-kornienko-land-on-solid-ground/3215118.html" rel="noopener noreferrer" target="_blank">VOA · Kelly, Kornienko Land on Earth after Year in Space ↗</a></div>
+<div class="player"><button class="play" data-end="170.02" data-src="https://voa-audio.voanews.eu/vle/2016/03/01/a5735920-51f1-42b2-b095-a012fb2fd40b.mp3" data-start="83.46">▶ 播放片段</button><span class="time">01:23 – 02:50</span><small class="status" role="status"></small></div></div>
+<div class="info"><div class="fit">90%</div><div class="rate">约 126.8 词/分</div><small>比基准快 10.3%</small><small>偏美音，有采访</small><small>原音转写</small></div>
+<div class="task"><p>凯利最难适应什么？宇航员在空间站种了哪两样东西？</p><details><summary>听完再看答案</summary><p>最难的是远离亲人。他们种了花和生菜。</p><p class="example" lang="en">Kelly missed his family. The astronauts grew flowers and lettuce.</p></details><details><summary>对应考点和选材依据</summary><p>七上第3单元谈家人。听出最难的一件事，再记下两样植物，练2025初一下听力第9–12题的信息记录。</p><p>八下第5单元同样谈探索自然。这里是话题联系。2025初三零模第27–33题也要从科学材料里找事实。</p><p>天文兴趣能帮你进入故事。采访比旁白快，先认 lettuce（生菜）。</p><small>校内任务20 · 教材话题20 · 兴趣20 · 用词10 · 完整性20</small><small>整篇约 118.9 词/分。本段 183 词，用时 86.56 秒。</small></details></div></div><div class="row item" data-kind="节日与饮食文化" data-wpm="124.5675">
+<div class="num">02</div><div><span class="tag">节日与饮食文化</span><h2>感恩节是十一月的哪一天？</h2><div class="en" lang="en"><a href="https://learningenglish.voanews.com/a/bless-you/3065603.html" rel="noopener noreferrer" target="_blank">VOA · Bless You! ↗</a></div>
+<div class="player"><button class="play" data-end="46.32" data-src="https://voa-audio.voanews.eu/vle/2015/11/19/626ab523-d7fc-48ac-8647-cfc8e3a12f29.mp3" data-start="5.86">▶ 播放片段</button><span class="time">00:06 – 00:46</span><small class="status" role="status"></small></div></div>
+<div class="info"><div class="fit">90%</div><div class="rate">约 124.6 词/分</div><small>比基准快 8.3%</small><small>偏美音</small><small>原音转写</small></div>
+<div class="task"><p>听出星期几、第几个星期，再说出一家人聚在一起做的两件事。</p><details><summary>听完再看答案</summary><p>十一月的第四个星期四。亲友聚餐，说说自己感激的事。</p><p class="example" lang="en">Thanksgiving falls on the fourth Thursday in November. Families share a meal.</p></details><details><summary>对应考点和选材依据</summary><p>七上第4单元讲节日。用一般现在时说习俗，注意 on 和 in，练2025初一下听力第1–12题的时间与活动信息。</p><p>2025初三零模第34–37题也谈不同文化中的用餐习惯。这里听懂习俗就够了。</p><p>日期和活动听得很清楚。最后一句 count your blessings 是说想想自己拥有的好事。</p><small>校内任务20 · 教材话题20 · 兴趣10 · 用词20 · 完整性20</small><small>整篇约 126.4 词/分。本段 84 词，用时 40.46 秒。</small></details></div></div><div class="row item" data-kind="饮食与自然" data-wpm="124.7961">
+<div class="num">03</div><div><span class="tag">饮食与自然</span><h2>天气变暖，泡菜也受影响？</h2><div class="en" lang="en"><a href="https://learningenglish.voanews.com/a/south-korea-s-kimchi-threatened-by-warming-weather/7772666.html" rel="noopener noreferrer" target="_blank">VOA · South Korea’s Kimchi Threatened by Warming Weather ↗</a></div>
+<div class="player"><button class="play" data-end="89.12" data-src="https://voa-audio.voanews.eu/vle/2024/09/05/2160b068-8eb9-4059-82db-abcf6466f944.mp3" data-start="40.08">▶ 播放片段</button><span class="time">00:40 – 01:29</span><small class="status" role="status"></small></div></div>
+<div class="info"><div class="fit">80%</div><div class="rate">约 124.8 词/分</div><small>比基准快 8.5%</small><small>偏美音</small><small>原音转写</small></div>
+<div class="task"><p>记下白菜适合生长的温度范围。最常见的泡菜主要用什么做？</p><details><summary>听完再看答案</summary><p>18 到 21 摄氏度。最常用的是大白菜。</p><p class="example" lang="en">Cabbage grows best between 18 and 21 degrees Celsius. Hot weather can hurt it.</p></details><details><summary>对应考点和选材依据</summary><p>七上第6单元讲植物，七下第3单元讲食物。听 between … and … 记两个数字，练2025初一下听力第9–12题。</p><p>片段有 is made，和八下第1单元、2026初三三模第11题的一般现在时被动语态有关。</p><p>只要记住 cabbage（白菜）和温度，其他蔬菜名可以先放过。</p><small>校内任务20 · 教材话题20 · 兴趣10 · 用词10 · 完整性20</small><small>整篇约 122.2 词/分。本段 102 词，用时 49.04 秒。</small></details></div></div><div class="row item" data-kind="爱好与学习" data-wpm="124.4168">
+<div class="num">04</div><div><span class="tag">爱好与学习</span><h2>九岁开始，还是九点开始？</h2><div class="en" lang="en"><a href="https://learningenglish.voanews.com/a/hobbies-and-studies-/6576966.html" rel="noopener noreferrer" target="_blank">VOA · Hobbies and Studies ↗</a></div>
+<div class="player"><button class="play" data-end="230.42" data-src="https://voa-audio.voanews.eu/vle/2022/05/17/fc9cb7e3-2038-4838-ad5d-6ba47b9823f2.mp3" data-start="153.26">▶ 播放片段</button><span class="time">02:33 – 03:50</span><small class="status" role="status"></small></div></div>
+<div class="info"><div class="fit">80%</div><div class="rate">约 124.4 词/分</div><small>比基准快 8.2%</small><small>偏美音</small><small>原音转写</small></div>
+<div class="task"><p>这名学生喜欢什么？怎样才能让人听出他说的是九岁？</p><details><summary>听完再看答案</summary><p>他喜欢下国际象棋。说 since I was nine，能把年龄讲清楚。</p><p class="example" lang="en">I started playing chess when I was nine. I still enjoy it.</p></details><details><summary>对应考点和选材依据</summary><p>七上第2单元讲爱好。试着把例句换成自己的经历，对应2025初一上第62题和初一下单选第4、8、9题。</p><p>片段中的 have won 可联系2026初三上期末第10题。have been playing 更复杂，只需听出持续至今。</p><p>听出 nine 前面多了哪几个词，再用 was 说一遍自己的年龄。</p><small>校内任务20 · 教材话题20 · 兴趣10 · 用词10 · 完整性20</small><small>整篇约 119.1 词/分。本段 160 词，用时 77.16 秒。</small></details></div></div><div class="row item" data-kind="地球与自然" data-wpm="124.9599">
+<div class="num">05</div><div><span class="tag">地球与自然</span><h2>火山熔岩能拦住吗？</h2><div class="en" lang="en"><a href="https://learningenglish.voanews.com/a/stopping-a-volcano-is-not-easy/6858664.html" rel="noopener noreferrer" target="_blank">VOA · Stopping a Volcano Is Not Easy ↗</a></div>
+<div class="player"><button class="play" data-end="69.3" data-src="https://voa-audio.voanews.eu/vle/2022/12/02/09410000-0a00-0242-141b-08dad47be306.mp3" data-start="6.88">▶ 播放片段</button><span class="time">00:07 – 01:09</span><small class="status" role="status"></small></div></div>
+<div class="info"><div class="fit">80%</div><div class="rate">约 125.0 词/分</div><small>比基准快 8.7%</small><small>偏美音</small><small>原音转写</small></div>
+<div class="task"><p>熔岩正在靠近什么？能否拦住熔岩，和哪两个条件有关？</p><details><summary>听完再看答案</summary><p>它正在靠近公路和住宅。还要看熔岩流速和当地地形。</p><p class="example" lang="en">Lava is moving toward roads and homes. Its speed matters.</p></details><details><summary>对应考点和选材依据</summary><p>七下第5单元讲自然。听懂 toward 指向哪里，再找原因，练2025初一下阅读第27–36题的因果关系。</p><p>can be done 是带情态动词的被动表达。2026初二下第16、18题考了其他时态的被动。2026初三三模第27–33题也需要解释原因。</p><p>先记 lava（熔岩）和 flow（流动），人名不用记。</p><small>校内任务20 · 教材话题20 · 兴趣10 · 用词10 · 完整性20</small><small>整篇约 124.3 词/分。本段 130 词，用时 62.42 秒。</small></details></div></div><div class="row item" data-kind="环境与科技" data-wpm="126.3736">
+<div class="num">06</div><div><span class="tag">环境与科技</span><h2>一位女孩为什么决定研究净水？</h2><div class="en" lang="en"><a href="https://www.ted.com/talks/deepika_kurup_a_young_scientist_s_quest_for_clean_water" rel="noopener noreferrer" target="_blank">TED · Deepika Kurup: A young scientist's quest for clean water ↗</a></div>
+<div class="player"><a class="seek" href="https://www.ted.com/talks/deepika_kurup_a_young_scientist_s_quest_for_clean_water" rel="noopener noreferrer" target="_blank">按时间听原片 ↗</a><span class="time">00:51 – 01:35</span><small class="status" role="status"></small></div></div>
+<div class="info"><div class="fit">80%</div><div class="rate">约 126.4 词/分</div><small>比基准快 9.9%</small><small>偏美音，个人演讲</small><small>英文字幕时间轴</small></div>
+<div class="task"><p>在印度，她先看见大人怎样取水？路边的孩子又怎样取水？</p><details><summary>听完再看答案</summary><p>有人在太阳下排队用桶接自来水。孩子们拿塑料瓶装路边溪流里的脏水。</p><p class="example" lang="en">She saw children collecting dirty water. She wanted to help.</p></details><details><summary>对应考点和选材依据</summary><p>听 saw 后面发生了什么，用过去时讲两件事。对应2025初一下单选第4、8、9题和第50题经历写作。</p><p>八下第4单元也讲助人。2026初三上期末第27–33题要从事实中找理由，这里可以说说她为什么决定行动。</p><p>从祖父母家门外的情景听起。最后一句较难，先听懂她看见了什么。</p><small>校内任务20 · 教材话题10 · 兴趣10 · 用词20 · 完整性20</small><small>整篇约 134.5 词/分。本段 92 词，用时 43.68 秒。</small></details></div></div><div class="row item" data-kind="社会与职业" data-wpm="125.5814">
+<div class="num">07</div><div><span class="tag">社会与职业</span><h2>微笑教练怎样教人微笑？</h2><div class="en" lang="en"><a href="https://learningenglish.voanews.com/a/teacher-aims-to-improve-japan-s-smile/7123529.html" rel="noopener noreferrer" target="_blank">VOA · Teacher Aims to Improve Japan’s Smile ↗</a></div>
+<div class="player"><button class="play" data-end="178.44" data-src="https://voa-audio.voanews.eu/vle/2023/06/05/01000000-0aff-0242-fdd0-08db65f114d6.mp3" data-start="126.84">▶ 播放片段</button><span class="time">02:07 – 02:58</span><small class="status" role="status"></small></div></div>
+<div class="info"><div class="fit">70%</div><div class="rate">约 125.6 词/分</div><small>比基准快 9.2%</small><small>偏美音</small><small>原音转写</small></div>
+<div class="task"><p>她哪一年开始上课？微笑时要露出上排几颗牙？</p><details><summary>听完再看答案</summary><p>2017 年开始教人微笑。要露出上排八颗牙。23 是她培训过的其他教练人数。</p><p class="example" lang="en">She started teaching in 2017. Her students show eight teeth when they smile.</p></details><details><summary>对应考点和选材依据</summary><p>练2025初一下听力第9–12题。先写下年份和数量，再检查每个数说的是什么。</p><p>2026初二下听力第1–8题也有职业话题。这里听出一份工作和两项细节即可。</p><p>数字容易串在一起。把 year 和 teeth 分开记。</p><small>校内任务20 · 教材话题10 · 兴趣10 · 用词10 · 完整性20</small><small>整篇约 115.7 词/分。本段 108 词，用时 51.60 秒。</small></details></div></div><div class="row item" data-kind="天文" data-wpm="127.4317">
+<div class="num">08</div><div><span class="tag space">天文</span><h2>登月前，阿姆斯特朗要告诉孩子什么？</h2><div class="en" lang="en"><a href="https://learningenglish.voanews.com/a/first-man-shows-sacrifice-risk-of-apollo-11-mission/4617044.html" rel="noopener noreferrer" target="_blank">VOA · 'First Man' Shows Sacrifice, Risk of Apollo 11 Mission ↗</a></div>
+<div class="player"><button class="play" data-end="159.76" data-src="https://voa-audio.voanews.eu/vle/2018/10/16/ebd78cd6-b346-4961-bd1e-8eb7121ec837.mp3" data-start="47.7">▶ 播放片段</button><span class="time">00:48 – 02:40</span><small class="status" role="status"></small></div></div>
+<div class="info"><div class="fit">70%</div><div class="rate">约 127.4 词/分</div><small>比基准快 10.8%</small><small>偏美音，含英美访谈</small><small>原音转写</small></div>
+<div class="task"><p>电影中的妻子希望阿姆斯特朗跟谁谈谈？她希望他说清哪件事？</p><details><summary>听完再看答案</summary><p>她希望他告诉两个儿子，自己有可能回不来。</p><p class="example" lang="en">Janet wanted him to talk to his sons. He might not come home.</p></details><details><summary>对应考点和选材依据</summary><p>七上第3单元讲家庭，七下第4单元讲娱乐。先分清人物和他们的关系，练2025初一下听力第1–8题。</p><p>must 表示必须，might 表示可能。可联系八下第3、4单元和2026初二下第20题。</p><p>人物多，后半段切换成采访，局部明显加快。只答家庭对话这两个问题。</p><small>校内任务20 · 教材话题20 · 兴趣20 · 用词0 · 完整性10</small><small>整篇约 118.0 词/分。本段 238 词，用时 112.06 秒。</small></details></div></div><div class="row item" data-kind="天文" data-wpm="127.7372">
+<div class="num">09</div><div><span class="tag space">天文</span><span class="tag opt">选听</span><h2>寻找地外生命，先找什么？</h2><div class="en" lang="en"><a href="https://www.ted.com/talks/james_green_3_moons_and_a_planet_that_could_have_alien_life" rel="noopener noreferrer" target="_blank">TED · James Green: 3 moons and a planet that could have alien life ↗</a></div>
+<div class="player"><a class="seek" href="https://www.ted.com/talks/james_green_3_moons_and_a_planet_that_could_have_alien_life" rel="noopener noreferrer" target="_blank">按时间听原片 ↗</a><span class="time">00:01 – 01:23</span><small class="status" role="status"></small></div></div>
+<div class="info"><div class="fit">60%</div><div class="rate">约 127.7 词/分</div><small>比基准快 11.1%</small><small>偏美音，个人演讲</small><small>英文字幕时间轴</small></div>
+<div class="task"><p>科学家列出了哪三个条件？他为什么强调水的状态？</p><details><summary>听完再看答案</summary><p>液态水、能量和有机物。他说需要液态的水作溶剂，冰不行。</p><p class="example" lang="en">Scientists look for liquid water, energy and organic material. Ice alone is not enough.</p></details><details><summary>对应考点和选材依据</summary><p>七下第5单元也讲自然。练2025初一下听力第9–12题，先记 water、energy，再补第三项。</p><p>八下第5单元谈探索自然。可试着说出一条理由，练2025初三零模第27–33题中用事实解释观点的能力。</p><p>演讲开头谈证据，后面才列条件。organic material 指有机物，solvent 指溶剂。</p><small>校内任务20 · 教材话题10 · 兴趣20 · 用词0 · 完整性10</small><small>整篇约 133.1 词/分。本段 175 词，用时 82.20 秒。</small></details></div></div></section><section aria-labelledby="exam-heading" id="progression"><h2 id="exam-heading">六份试卷中实际出现的考点</h2><p class="sub">下表根据三帆中学六份英语试卷整理。年级和题号对应各次考试，具体教学进度请以所在班级为准。</p><div class="table-wrap"><table><thead><tr><th scope="col">试卷</th><th scope="col">卷面语法与词汇（题号）</th><th scope="col">要听懂、读懂什么</th><th scope="col">要写什么</th><th scope="col">现在怎么练</th></tr></thead><tbody>
+<tr><td><strong>2025<br/>初一上期中</strong></td><td data-h="卷面语法与词汇（题号）">冠词13、人称/物主代词14–15、楼层介词16、所有格18、be19、do/does与三单20、enjoy doing / want to do 21、there be 22；词义选择17</td><td data-h="要听懂、读懂什么">读活动介绍，选出适合每个人的活动；读故事，找人物做了什么、为什么这样做。<small>题33–47；提供的PDF没有听力页</small></td><td data-h="要写什么">按音标写单词、翻译句子；写至少40词，介绍自己的爱好和收获。<small>题52–62</small></td><td data-h="现在怎么练">听完用两三句英语说：我喜欢什么、平时怎么做、为什么喜欢。</td></tr>
+<tr><td><strong>2025<br/>初一下期中</strong></td><td data-h="卷面语法与词汇（题号）">none/neither 2–3、过去时4/8/9、不定式5、介词后动名词6、形容词/副词7；词形变化37–40</td><td data-h="要听懂、读懂什么">听对话，找谁做了什么、在哪里、为什么；听一段话，填出关键信息。读科普短文，找原因和结果。<small>听力1–12；阅读27–36</small></td><td data-h="要写什么">翻译句子；写至少60词的难忘经历，说清经过、感受和收获。<small>题47–50</small></td><td data-h="现在怎么练">听完先说清一件事的经过，再用过去时写两句。</td></tr>
+<tr><td><strong>2026<br/>初二下期中</strong></td><td data-h="卷面语法与词汇（题号）">将来/过去被动16/18、had better 19、情态动词20；词形题中的被动50、比较级51、副词52。第16题含if条件从句，考点落在主句的将来被动</td><td data-h="要听懂、读懂什么">听职业理想、同学相处和团队合作；读文章，判断作者想表达什么。<small>听力1–8；阅读39–44</small></td><td data-h="要写什么">翻译含被动语态的句子；写一次团队合作的经历。<small>题60、62</small></td><td data-h="现在怎么练">初一先听懂故事大意。碰到初二语法，能认出即可。</td></tr>
+<tr><td><strong>2026<br/>初三上期末</strong></td><td data-h="卷面语法与词汇（题号）">情态推断3、比较级5、一般现在/过去7–8、过去进行9、现在完成10、将来被动11、宾语从句语序12</td><td data-h="要听懂、读懂什么">读环保、思考方式等文章，找作者的看法，以及支持这个看法的事实。<small>题27–33；本卷无听力题</small></td><td data-h="要写什么">按题目要求写广播稿，或为照片写一段说明。<small>题38</small></td><td data-h="现在怎么练">遇到这类文章，先只说出主题和一条事实。</td></tr>
+<tr><td><strong>2025<br/>初三零模</strong></td><td data-h="卷面语法与词汇（题号）">情态推断3、同级比较4、现在进行7、将来8、现在完成9、过去被动11、宾语从句12</td><td data-h="要听懂、读懂什么">读脑科学和AI天气预报文章，找主要意思，再看作者用什么事实说明。<small>题27–33；本卷无听力题</small></td><td data-h="要写什么">回答中西方用餐文化的问题；按要求写一篇短文。<small>题34–38</small></td><td data-h="现在怎么练">碰到较难的科普，只练两个问题：讲什么？有什么证据？</td></tr>
+<tr><td><strong>2026<br/>初三三模</strong></td><td data-h="卷面语法与词汇（题号）">比较级6、现在进行7、一般过去8、将来9、现在完成10、一般现在被动11、宾语从句12</td><td data-h="要听懂、读懂什么">读海洋动物怎样节省力气、互联网怎样影响记忆；找原因和作者的看法。<small>题27–33；本卷无听力题</small></td><td data-h="要写什么">回答观点题，并给出两条理由。这份卷子没有作文。<small>题34–37</small></td><td data-h="现在怎么练">现在只练说清一个原因、给出一条理由，不照三模难度要求孩子。</td></tr>
+<tr><td><strong>初三期中</strong></td><td colspan="4">未提供试卷，留空；不外推具体题型和考点。</td></tr>
+</tbody></table></div></section>
+<details class="box"><summary>怎么知道难度合不合适？</summary><p>听完能说出主题和两个细节。 用两句英语讲清经过，晚上再写下其中一句。</p><p>先试前三段。每段记下第一次听懂的主题和两个细节，再用一句话复述。若连续两段都听不出主题，可以先缩短片段，暂缓选听。</p><p><b>晚上有空时</b>　把其中一句写下来，重点检查动词和表示时间的词。下一次练习换个话题。</p></details>
+<details class="box"><summary>教材对照依据</summary><p>七上教师用书的单元主题依次是入学、爱好、家庭、节日、动物、植物（PDF第17、37、57、77、97、117页）；七下教师用书目录列出幸福、目标与运动、食物、娱乐、自然、旅行六单元（PDF第3页）。八上教师用书目录列出自我认识、相处、行动、数字生活、规则、灾害六单元（PDF第4页）；八下课本总览列出职业、成长、合作、助人、探索自然、与自然共处，并明确一般现在/将来/过去时被动语态、情态动词与宾语从句的单元安排（PDF第2–3页）。</p></details>
+
+<details class="box" id="papers"><summary>各份试卷的题型与考点</summary><div class="papers"><article><h3>2025 初一上期中</h3><strong>题13–62；PDF从“知识运用”开始，缺听力页</strong><p>单选：冠词、代词、所有格、方位介词、be/do、三单、there be、enjoy doing / want to do。完形：音乐爱好与成长。阅读：京剧、烹饪/球类活动匹配；家庭故事；习惯研究；挫折与关系。输出：音标写词、句子翻译、≥40词爱好短文。</p></article><article><h3>2025 初一下期中</h3><strong>100分；听力16 / 知识20 / 阅读42 / 写作22</strong><p>听力：野餐、体育赛、身体不适与运动健康；细节选择+记录关键信息。语法：一般过去时与现在时对比、none/neither、动名词/不定式、形容词/副词。阅读：志愿活动匹配、网球情绪、能量饮料、公园与辣味食物。输出：词形变化、音标、译句、≥60词难忘经历。</p></article><article><h3>2026 初二下期中</h3><strong>100分；听力16 / 知识20 / 阅读42 / 输出按小项合计22</strong><p>听力转向职业、同伴关系、合作、访谈。语法增加情态动词义务、had better、比较级、被动语态、条件句中的将来被动。阅读从事件细节转向青春期、脑科学与自我评价；写作≥60词团队合作经历。</p></article><article><h3>2026 初三上期末</h3><strong>60分 / 90分钟；无听力板块</strong><p>时态并列：一般现在/过去、过去进行、现在完成；将来被动；情态推断；宾语从句语序；比较级。阅读含环境行动、快慢思考等论证与推断；写作是广播稿或照片说明，≥50词。</p></article><article><h3>2025 初三零模</h3><strong>按小项合计60分；无听力板块</strong><p>情态推断、现在进行、将来、现在完成、一般过去、宾语从句；跨文化用餐问答。说明文为人格与脑结构、AI天气预报；考察段意、指代/词义、比较与证据；写邮件或梦想短文≥50词。</p></article><article><h3>2026 初三三模</h3><strong>50分 / 60分钟；无听力或写作板块</strong><p>常见时态、现在完成、被动、宾语从句；科普“海洋动物如何节能”和互联网依赖；从细节进入段落功能、类比、立场与结论；阅读问答需要给出两条理由。</p></article></div></details></main><script>
+const list=document.querySelector('.list'), rows=Array.from(list.querySelectorAll('.item'));
+let audio=null, active=null, timer=null, token=0;
+const msg=document.querySelector('#msg');
+function clearPlayer(){
+ token++; clearInterval(timer);
+ if(audio){audio.pause();audio.removeAttribute('src');audio.load();audio=null}
+ if(active){active.classList.remove('on');active.textContent='▶ 播放片段';active=null}
+}
+function startPlayer(btn){
+ const same=btn===active;clearPlayer();msg.textContent='';if(same)return;
+ active=btn;const a=audio=new Audio(), tag=token,lo=+btn.dataset.start,hi=+btn.dataset.end;
+ const fail=()=>{if(tag!==token)return;clearPlayer();msg.textContent='音频暂时连不上。请点英文标题打开原页，按标出的时间播放。';btn.closest('.player').querySelector('.status').textContent='请点英文标题打开原页。'};
+ btn.closest('.player').querySelector('.status').textContent='';
+ btn.classList.add('on');btn.textContent='■ 停止';
+ a.onerror=fail;a.onended=()=>{if(tag===token)clearPlayer()};
+ a.preload='metadata';a.src=btn.dataset.src+'#t='+lo+','+hi;
+ a.onloadedmetadata=()=>{if(tag===token){if(a.duration<hi-.5){fail();return}a.currentTime=lo}};
+ const guard=()=>{if(tag!==token)return;if(a.currentTime>=hi-.02){clearPlayer();return}if(!a.paused&&!a.seeking&&a.readyState>=3&&a.currentTime<lo-.7)fail()};
+ a.ontimeupdate=guard;timer=setInterval(guard,65);
+ a.play().catch(fail);
+}
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>startPlayer(b)));
+window.addEventListener('pagehide',clearPlayer);
+const order=document.querySelector('#order'),tags=Array.from(document.querySelectorAll('[data-topic]'));
+let chosen='';
+function update(){
+ clearPlayer();msg.textContent='';
+ tags.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.topic===chosen)));
+ const visible=rows.filter(x=>!chosen||x.dataset.kind===chosen);
+ let final=visible.slice();
+ if(order.value==='alternate'){
+   const first=visible.filter(x=>x.dataset.kind===list.dataset.priority),other=visible.filter(x=>x.dataset.kind!==list.dataset.priority);
+   final=[];while(first.length||other.length){if(first.length)final.push(first.shift());if(other.length)final.push(other.shift())}
+ }else if(order.value==='wpm'){final.sort((a,b)=>+a.dataset.wpm- +b.dataset.wpm)}
+ rows.forEach(x=>x.hidden=true);
+ final.forEach((x,i)=>{x.hidden=false;x.querySelector('.num').textContent=String(i+1).padStart(2,'0');list.appendChild(x)});
+}
+tags.forEach(b=>b.addEventListener('click',()=>{chosen=b.dataset.topic;update()}));order.addEventListener('change',update);
+</script></body></html>
