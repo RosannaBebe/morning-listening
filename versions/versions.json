@@ -30,5 +30,13 @@
     "sha256": "c0c0657e609b5bafd3a347bf39644cc4be4ab1880eede360c6f07a15c3028787",
     "archived_utc": "2026-12-27T12:34:00+00:00",
     "review": "age-review-1"
+  },
+  {
+    "id": "v006",
+    "count": 60,
+    "sha256": "27b5603da8881b6be1b6d293abc789f5277e60b5c2ddce50cc369142cf24158d",
+    "archived_utc": "2026-12-27T12:48:50+00:00",
+    "audience": "teacher-source",
+    "based_on": "v003"
   }
 ]
