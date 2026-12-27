@@ -38,5 +38,13 @@
     "archived_utc": "2026-12-27T12:48:50+00:00",
     "audience": "teacher-source",
     "based_on": "v003"
+  },
+  {
+    "id": "v007",
+    "count": 70,
+    "sha256": "b957e814e08e90286d9d1152b45976d4df668d4f08950ce9734ff5728a157d66",
+    "archived_utc": "2026-12-27T13:13:58+00:00",
+    "audience": "teacher-source",
+    "based_on": "v006"
   }
 ]
